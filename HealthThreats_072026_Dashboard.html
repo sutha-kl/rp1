@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health Threats · IHPP Thailand · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#EDE8E1;
+  --white:#FFFFFF;
+  --surface:#FAFAF8;
+  --border:#D5CEC5;
+  --border2:#E5DDD5;
+  --navy:#0E1F38;
+  --navy2:#1C3354;
+  --ink:#1A150F;
+  --muted:#6E6355;
+  --soft:#A09080;
+  --c:#C23B2A;
+  --f:#1A6FA8;
+  --up:#1E7A48;
+  --fl:#BF7000;
+  --dn:#991B2E;
+  --gold:#C9993A;
+  --r:4px;
+  --sh:0 2px 14px rgba(0,0,0,.07),0 1px 4px rgba(0,0,0,.04);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans Thai',system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:15px;line-height:1.6;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:var(--navy);color:#fff;
+  padding:0 32px;
+  display:flex;align-items:center;gap:20px;
+  height:52px;
+  box-shadow:0 2px 10px rgba(0,0,0,.25);
+}
+.nav-logo{
+  font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.65);white-space:nowrap;
+}
+.nav-title{font-size:.95rem;font-weight:700;color:#fff;white-space:nowrap}
+.nav-sep{flex:1}
+.nav-chip{
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;
+  padding:4px 12px;border-radius:99px;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);
+  white-space:nowrap;
+}
+nav select{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;padding:5px 30px 5px 11px;border-radius:var(--r);
+  font-family:inherit;font-size:.82rem;cursor:pointer;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,.5)'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+}
+nav select option{background:#1C3354;color:#fff}
+.nav-lbl{font-size:.72rem;color:rgba(255,255,255,.55);white-space:nowrap}
+
+/* ── CONTAINER ── */
+.wrap{width:min(1380px,calc(100% - 40px));margin:0 auto}
+
+/* ── HERO ── */
+.hero{
+  padding:56px 0 44px;
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;
+  align-items:start;
+}
+.hero-intro{grid-column:span 4;margin-bottom:8px}
+.hero-tag{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hero-h{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--navy);margin-bottom:12px}
+.hero-h span{color:var(--c)}
+.hero-sub{font-size:.95rem;color:var(--muted);max-width:600px;line-height:1.75}
+
+/* ── KPI ── */
+.kpi-row{grid-column:span 4;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{
+  background:var(--white);border:1px solid var(--border);
+  border-top:3px solid var(--kc,var(--border));
+  border-radius:var(--r);padding:20px 18px 16px;
+  box-shadow:var(--sh);
+}
+.kpi-lbl{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.kpi-val{font-size:2.8rem;font-weight:900;letter-spacing:-.05em;line-height:1;margin-bottom:6px}
+.kpi-sub{font-size:.8rem;color:var(--soft)}
+
+/* ── SECTION ── */
+.section{margin-bottom:48px}
+.section-hd{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  padding-bottom:12px;border-bottom:2px solid var(--border);margin-bottom:20px;flex-wrap:wrap;
+}
+.section-num{
+  font-size:5rem;font-weight:900;line-height:1;letter-spacing:-.05em;
+  color:var(--border);margin-right:14px;flex-shrink:0;font-variant-numeric:tabular-nums;
+}
+.section-label{display:flex;flex-direction:column;gap:3px}
+.section-kicker{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.section-title{font-size:1.5rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.section-note{font-size:.78rem;color:var(--soft);max-width:380px;text-align:right;line-height:1.55}
+.section-hd-left{display:flex;align-items:flex-end;gap:0}
+
+/* ── CARD ── */
+.card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);box-shadow:var(--sh);
+}
+.card-head{
+  padding:14px 18px 12px;border-bottom:1px solid var(--border2);
+  font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.card-body{padding:18px}
+
+/* ── GRID UTILS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g-bar-rad{display:grid;grid-template-columns:58% 42%;gap:20px}
+.g-mat-scat{display:grid;grid-template-columns:55% 45%;gap:20px}
+
+/* ── BAR CHART ── */
+.bar-svg{width:100%;display:block}
+
+/* ── RADAR ── */
+.radar-wrap{display:flex;align-items:center;justify-content:center;padding:8px}
+.radar-svg{max-width:340px;width:100%;display:block;margin:0 auto}
+
+/* ── RANKING ── */
+.rank-table{width:100%;border-collapse:collapse}
+.rank-table th{
+  font-size:.67rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--border);
+  text-align:left;
+}
+.rank-table td{padding:9px 10px;border-bottom:1px solid var(--border2);vertical-align:middle;font-size:.85rem}
+.rank-table tr:last-child td{border-bottom:none}
+.rk-num{
+  width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;
+  font-size:.7rem;font-weight:900;background:var(--border2);color:var(--muted);
+  flex-shrink:0;
+}
+.rk-1{background:var(--gold);color:#fff}
+.rk-2{background:var(--soft);color:#fff}
+.rk-3{background:var(--border);color:var(--muted)}
+.rk-name{display:flex;align-items:center;gap:8px}
+.rk-th{font-size:.84rem;font-weight:600;line-height:1.3}
+.rk-en{font-size:.68rem;color:var(--soft)}
+.rk-score{font-size:1rem;font-weight:800;text-align:right;white-space:nowrap}
+
+/* ── ESCALATING ── */
+.esc-list{display:flex;flex-direction:column;gap:12px}
+.esc-row{display:grid;grid-template-columns:180px 1fr 100px;gap:16px;align-items:center}
+.esc-name{min-width:0}
+.esc-th{font-size:.86rem;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.esc-en{font-size:.68rem;color:var(--soft)}
+.esc-track{position:relative;height:32px;background:var(--surface);border:1px solid var(--border2);border-radius:2px;overflow:hidden}
+.esc-fill-c{position:absolute;top:3px;bottom:3px;left:0;background:rgba(194,59,42,.18);border-right:2px solid var(--c)}
+.esc-fill-f{position:absolute;top:3px;bottom:3px;left:0;background:rgba(26,111,168,.22);transition:width .8s}
+.esc-label-c{position:absolute;top:50%;transform:translateY(-50%);right:6px;font-size:.67rem;font-weight:700;color:var(--c)}
+.esc-vals{font-size:.82rem;font-weight:700;text-align:right;color:var(--up)}
+.esc-vals small{display:block;font-size:.69rem;font-weight:400;color:var(--muted)}
+
+/* ── PRIORITY MATRIX ── */
+.matrix-svg{width:100%;display:block}
+.q-label{font-size:11px;font-weight:800;font-family:'Noto Sans Thai',sans-serif}
+.q-sub{font-size:9px;font-family:'Noto Sans Thai',sans-serif}
+.mat-pt{stroke:var(--white);stroke-width:2;cursor:default}
+.mat-id{font-size:8px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:'Noto Sans Thai',sans-serif}
+
+/* ── HEATMAP ── */
+.tab-bar{display:flex;gap:0;margin-bottom:14px;border-bottom:2px solid var(--border)}
+.tab-btn{
+  padding:8px 20px;font-size:.82rem;font-weight:600;font-family:inherit;
+  background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;
+  cursor:pointer;color:var(--muted);transition:all .15s;
+}
+.tab-btn.active{color:var(--navy);border-bottom-color:var(--navy);font-weight:800}
+.tab-btn:hover:not(.active){color:var(--ink)}
+.hm-scroll{overflow-x:auto}
+.hm-table{border-collapse:collapse;min-width:880px;font-size:.75rem}
+.hm-table th{
+  padding:4px 6px;font-size:.66rem;font-weight:700;letter-spacing:.04em;
+  background:var(--surface);border:1px solid var(--border2);
+  text-align:center;color:var(--muted);
+}
+.hm-table th.row-hd{text-align:left;font-size:.74rem;font-weight:700;color:var(--navy);min-width:54px}
+.hm-col-hd{height:110px;vertical-align:bottom;white-space:nowrap;min-width:52px}
+.hm-col-inner{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-size:.65rem;font-weight:600;color:var(--muted);
+  display:block;max-height:100px;overflow:hidden;line-height:1.3;
+}
+.hm-cell{
+  padding:6px 4px;text-align:center;border:1px solid rgba(255,255,255,.5);
+  font-weight:700;font-size:.74rem;cursor:default;min-width:52px;
+}
+.hm-grad{width:180px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--dn),#eee,var(--up))}
+
+/* ── SCATTER ── */
+.scatter-svg{width:100%;display:block}
+.sc-grid{stroke:var(--border2)}
+.sc-axis{stroke:var(--border)}
+.sc-diag{stroke:var(--fl);stroke-dasharray:5,4;stroke-width:1.5}
+.sc-pt{stroke:var(--white);stroke-width:2.5;cursor:help}
+.sc-id{font-size:7.5px;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-weight:800;font-family:'Noto Sans Thai',sans-serif}
+.sc-lbl{font-size:10.5px;fill:var(--muted);font-family:'Noto Sans Thai',sans-serif}
+.scatter-footer{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap}
+.sc-leg{display:inline-flex;align-items:center;gap:7px;font-size:.77rem;color:var(--muted)}
+.sc-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* ── UTILS ── */
+.cc{color:var(--c)}
+.cf{color:var(--f)}
+.cu{color:var(--up)}
+.cfl{color:var(--fl)}
+.cdn{color:var(--dn)}
+.wfull{width:100%}
+.legend-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.legend-item{display:inline-flex;align-items:center;gap:7px;font-size:.77rem;color:var(--muted)}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.legend-line{width:20px;height:2px;flex-shrink:0}
+
+/* ── METHOD ── */
+.method-box{
+  background:var(--surface);border:1px solid var(--border2);
+  border-left:3px solid var(--navy);
+  padding:14px 18px;border-radius:var(--r);
+  font-size:.77rem;color:var(--muted);line-height:1.75;
+  margin-bottom:40px;
+}
+.method-box strong{color:var(--navy)}
+
+/* ── FOOTER ── */
+footer{padding:12px 0 40px;font-size:.72rem;color:var(--soft);text-align:center}
+footer a{color:var(--navy);text-decoration:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .kpi-row,.g2,.g3,.g-bar-rad,.g-mat-scat{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;padding:36px 0 28px}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .section-num{font-size:3rem}
+  .esc-row{grid-template-columns:120px 1fr 70px;gap:10px}
+  .esc-en{display:none}
+}
+@media print{
+  nav{display:none}.section-num{color:#ddd}
+  body{background:#fff}
+  .card,.kpi{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IHPP THAILAND</div>
+  <div class="nav-title">Health Threats Dashboard · 2026</div>
+  <div class="nav-sep"></div>
+  <span class="nav-chip">13 ประเด็น</span>
+  <span class="nav-chip">9 PMU</span>
+  <div class="nav-lbl">กรองมุมมอง:</div>
+  <select id="pmuSel">
+    <option value="ALL">ทุก PMU (ภาพรวม)</option>
+  </select>
+  <button onclick="window.print()" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:5px 14px;border-radius:var(--r);font-family:inherit;font-size:.8rem;cursor:pointer;margin-left:4px">⎙ Print</button>
+</nav>
+
+<div class="wrap">
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-intro">
+    <div class="hero-tag">Health Threat Prioritization · Expert Assessment</div>
+    <h1 class="hero-h">ภัยคุกคาม<span>ด้านสุขภาพ</span></h1>
+    <p class="hero-sub">การประเมินระดับความเสี่ยง 13 ประเด็นภัยคุกคามด้านสุขภาพ ทั้งในช่วงปัจจุบันและอนาคต โดยผู้เชี่ยวชาญ 9 กลุ่ม (PMU) บนมาตรวัด 0–10</p>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi" style="--kc:var(--c)">
+      <div class="kpi-lbl">คะแนนเฉลี่ย ปัจจุบัน</div>
+      <div class="kpi-val cc" id="kC">–</div>
+      <div class="kpi-sub">เฉลี่ยทุกประเด็น (จาก 10)</div>
+    </div>
+    <div class="kpi" style="--kc:var(--f)">
+      <div class="kpi-lbl">คะแนนเฉลี่ย อนาคต</div>
+      <div class="kpi-val cf" id="kF">–</div>
+      <div class="kpi-sub">เฉลี่ยทุกประเด็น (จาก 10)</div>
+    </div>
+    <div class="kpi" style="--kc:var(--up)">
+      <div class="kpi-lbl">การเปลี่ยนแปลงสุทธิ</div>
+      <div class="kpi-val" id="kD">–</div>
+      <div class="kpi-sub" id="kDsub">อนาคต เทียบ ปัจจุบัน</div>
+    </div>
+    <div class="kpi" style="--kc:var(--gold)">
+      <div class="kpi-lbl">ความเสี่ยงอนาคตสูงสุด</div>
+      <div class="kpi-val" id="kT" style="font-size:1.5rem;line-height:1.3;color:var(--navy)">–</div>
+      <div class="kpi-sub" id="kTsub">–</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 01: BAR + RADAR ── -->
+<div class="section">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <div class="section-num">01</div>
+      <div class="section-label">
+        <div class="section-kicker">Comparison Overview</div>
+        <div class="section-title">เปรียบเทียบคะแนนรายประเด็น</div>
+      </div>
+    </div>
+    <div class="section-note" id="sectionNote1">ภาพรวมทุก PMU · ค่าเฉลี่ยเลขคณิต</div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-head">
+      <span>ค่าเฉลี่ยคะแนนแต่ละประเด็น (Bar Chart) · เรียงตามคะแนนอนาคต</span>
+      <div class="legend-row" style="gap:14px">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--c)"></span>ปัจจุบัน</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--f)"></span>อนาคต</span>
+      </div>
+    </div>
+    <div class="card-body" style="padding:12px 20px">
+      <div id="barWrap"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Radar Chart · มุมมองภาพรวม 13 ประเด็นพร้อมกัน</span>
+      <div class="legend-row" style="gap:14px">
+        <span class="legend-item"><span class="legend-line" style="background:var(--c);height:3px;border-radius:2px"></span>ปัจจุบัน</span>
+        <span class="legend-item"><span class="legend-line" style="background:var(--f);height:3px;border-radius:2px"></span>อนาคต</span>
+        <span class="legend-item" style="font-size:.72rem;color:var(--muted)">วงกลม = ระดับ 2 / 4 / 6 / 8 / 10</span>
+      </div>
+    </div>
+    <div class="card-body" style="padding:16px 20px">
+      <div id="radarWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 02: RANKINGS ── -->
+<div class="section">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <div class="section-num">02</div>
+      <div class="section-label">
+        <div class="section-kicker">Ranking Tables</div>
+        <div class="section-title">จัดอันดับตามมิติต่าง ๆ</div>
+      </div>
+    </div>
+    <div class="section-note">เรียงลำดับแยกตามเกณฑ์ · แสดง Top 5 ของแต่ละมิติ</div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="card-head" style="border-top:2px solid var(--f)">
+        <span>🔵 อันดับตามความเสี่ยง <em>อนาคต</em></span>
+      </div>
+      <div class="card-body" style="padding:10px">
+        <table class="rank-table" id="rankFuture"></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="border-top:2px solid var(--up)">
+        <span>📈 เพิ่มขึ้นสูงสุด (อนาคต − ปัจจุบัน)</span>
+      </div>
+      <div class="card-body" style="padding:10px">
+        <table class="rank-table" id="rankDelta"></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="border-top:2px solid var(--c)">
+        <span>🔴 อันดับตามความเสี่ยง <em>ปัจจุบัน</em></span>
+      </div>
+      <div class="card-body" style="padding:10px">
+        <table class="rank-table" id="rankCurrent"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 03: ESCALATING ── -->
+<div class="section">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <div class="section-num">03</div>
+      <div class="section-label">
+        <div class="section-kicker">Escalating Threats</div>
+        <div class="section-title">ภัยคุกคามที่มีแนวโน้มรุนแรงขึ้น</div>
+      </div>
+    </div>
+    <div class="section-note">เฉพาะประเด็นที่คะแนนอนาคต > ปัจจุบัน · เรียงตามส่วนต่างมากที่สุด</div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>แถบสีแดง = ปัจจุบัน · แถบสีน้ำเงิน = อนาคต · ตัวเลขขวา = การเพิ่มขึ้น (+Δ)</span>
+      <span id="escCount" style="font-size:.8rem;color:var(--muted)"></span>
+    </div>
+    <div class="card-body">
+      <div class="esc-list" id="escList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 04: PRIORITY MATRIX + SCATTER ── -->
+<div class="section">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <div class="section-num">04</div>
+      <div class="section-label">
+        <div class="section-kicker">Priority Matrix · Position Map</div>
+        <div class="section-title">จัดกลุ่มเชิงกลยุทธ์</div>
+      </div>
+    </div>
+    <div class="section-note">เส้นแบ่ง Priority Matrix: คะแนน 8.5 · เส้นทแยงใน Scatter = y=x (ไม่เปลี่ยนแปลง)</div>
+  </div>
+  <div class="g-mat-scat">
+    <div class="card">
+      <div class="card-head">Priority Matrix — 4 กลุ่มความเสี่ยง</div>
+      <div class="card-body" style="padding:8px 12px">
+        <div id="matrixWrap"></div>
+        <div class="legend-row" style="margin-top:8px;gap:14px">
+          <span class="legend-item"><span class="legend-dot" style="background:#C23B2A"></span>T01–T13 (วางเมาส์เพื่อดูชื่อ)</span>
+          <span class="legend-item" style="font-size:.72rem">เส้นแบ่ง = 8.5</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">Scatter Plot — ตำแหน่งปัจจุบัน vs อนาคต</div>
+      <div class="card-body" style="padding:8px 12px">
+        <div id="scatterWrap"></div>
+        <div class="scatter-footer">
+          <span class="sc-leg"><span class="sc-dot" style="background:var(--up)"></span>เพิ่มขึ้น</span>
+          <span class="sc-leg"><span class="sc-dot" style="background:var(--fl)"></span>ทรงตัว</span>
+          <span class="sc-leg"><span class="sc-dot" style="background:var(--dn)"></span>ลดลง</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 05: HEATMAP ── -->
+<div class="section">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <div class="section-num">05</div>
+      <div class="section-label">
+        <div class="section-kicker">Heatmap · Raw PMU Scores</div>
+        <div class="section-title">คะแนนรายบุคคล × รายประเด็น</div>
+      </div>
+    </div>
+    <div class="section-note">แสดงคะแนนที่ผู้เชี่ยวชาญแต่ละกลุ่มประเมิน · สลับแท็บดูปัจจุบัน/อนาคต/ส่วนต่าง</div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-t="c">คะแนนปัจจุบัน</button>
+        <button class="tab-btn" data-t="f">คะแนนอนาคต</button>
+        <button class="tab-btn" data-t="d">ส่วนต่าง (Δ)</button>
+      </div>
+      <div class="hm-scroll"><div id="hmWrap"></div></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.76rem;color:var(--muted)">
+        <span>ต่ำ/ลดลง</span><div class="hm-grad"></div><span>สูง/เพิ่มขึ้น</span>
+        <span style="margin-left:auto" id="hmNote">สีเข้ม = คะแนนสูง · สีจาง = คะแนนต่ำ</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METHOD -->
+<div class="method-box">
+  <strong>วิธีคำนวณ:</strong> ค่าเฉลี่ยเลขคณิตแบบไม่ถ่วงน้ำหนักจากผู้เชี่ยวชาญ PMU1–PMU9 · ส่วนต่าง (Δ) = อนาคต − ปัจจุบัน · <strong>Priority Matrix:</strong> เส้นแบ่ง = 8.5 สำหรับทั้งสองมิติ · คะแนนเป็นข้อมูลการประเมินความเสี่ยง ไม่ใช่ค่าระบาดวิทยาหรือเกณฑ์วินิจฉัย
+  &nbsp;|&nbsp; <strong>แหล่งข้อมูล:</strong> HealthThreats_072026.xlsx · Health_Threats · A1:AA11
+</div>
+
+</div><!-- /wrap -->
+<footer><strong>IHPP Thailand</strong> · Health Threats Dashboard · 2026 · <a href="#">HealthThreats_072026.xlsx</a></footer>
+
+<!-- DATA -->
+<script id="D" type="application/json">
+{"threats":[
+  {"id":"T01","en":"Climate change & Air pollution","th":"การเปลี่ยนแปลงสภาพภูมิอากาศและมลพิษทางอากาศ","short":"Climate & Air"},
+  {"id":"T02","en":"Pandemics","th":"การระบาดใหญ่","short":"Pandemics"},
+  {"id":"T03","en":"Antimicrobial resistance","th":"การดื้อยาต้านจุลชีพ","short":"AMR"},
+  {"id":"T04","en":"High alcohol use","th":"การดื่มแอลกอฮอล์ในระดับสูง","short":"Alcohol"},
+  {"id":"T05","en":"Tobacco","th":"การบริโภคยาสูบ","short":"Tobacco"},
+  {"id":"T06","en":"Poor mental health","th":"ปัญหาสุขภาพจิต","short":"Mental Health"},
+  {"id":"T07","en":"Unhealthy aging","th":"การสูงวัยอย่างไม่มีสุขภาวะ","short":"Aging"},
+  {"id":"T08","en":"High blood pressure","th":"ความดันโลหิตสูง","short":"Hypertension"},
+  {"id":"T09","en":"Diabetes mellitus","th":"โรคเบาหวาน","short":"Diabetes"},
+  {"id":"T10","en":"Child malnutrition","th":"ภาวะทุพโภชนาการในเด็ก","short":"Malnutrition"},
+  {"id":"T11","en":"Corruption","th":"การทุจริต","short":"Corruption"},
+  {"id":"T12","en":"Inequality","th":"ความเหลื่อมล้ำ","short":"Inequality"},
+  {"id":"T13","en":"Political instability & slow economic growth","th":"ความไม่มั่นคงทางการเมืองและการเติบโตทางเศรษฐกิจที่ช้า","short":"Pol. Instability"}
+],
+"rows":[
+  {"pmu":"PMU1","c":[8,10,7,8,8,9,9,8,8,7,9,9,9],"f":[9,10,7,7,8,8,10,9,9,7,9,9,10]},
+  {"pmu":"PMU2","c":[8,7,9,7,6,8,9,9,9,8,10,10,9],"f":[9,8,10,7,7,9,10,10,10,9,10,10,10]},
+  {"pmu":"PMU3","c":[8,9,8,7,7,7,6,8,8,5,8,7,8],"f":[9,8,8,6,6,8,5,8,8,4,9,8,9]},
+  {"pmu":"PMU4","c":[10,10,10,10,8,10,9,9,9,5,10,10,10],"f":[10,10,10,10,10,10,10,10,10,8,10,10,10]},
+  {"pmu":"PMU5","c":[8,5,4,8,9,9,8,10,10,5,3,8,1],"f":[8,5,4,8,8,9,8,10,10,3,5,8,1]},
+  {"pmu":"PMU6","c":[10,8,8,8,8,9,7,7,7,7,8,8,8],"f":[10,9,9,7,7,9,7,7,7,7,8,7,8]},
+  {"pmu":"PMU7","c":[8,8,8,8,8,8,8,9,9,9,10,10,10],"f":[10,9,9,9,9,10,10,10,10,9,10,10,10]},
+  {"pmu":"PMU8","c":[7,10,9,10,10,10,10,10,10,7,10,10,10],"f":[7,10,10,10,10,10,10,10,10,8,10,10,10]},
+  {"pmu":"PMU9","c":[8,7,7,8,8,7,8,9,9,7,10,10,10],"f":[10,9,10,9,9,9,10,10,10,9,10,10,10]}
+]}
+</script>
+
+<script>
+/* ══ DATA & UTILS ══ */
+const D = JSON.parse(document.getElementById('D').textContent);
+const ST = { pmu: 'ALL', hmTab: 'c' };
+const f1 = v => (+v).toLocaleString('th-TH',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fs = v => (v>0?'+':'')+f1(v);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const avg = a => a.reduce((s,v)=>s+v,0)/a.length;
+const dc = d => d>.049?'cu':d<-.049?'cdn':'cfl';
+
+function selRows(){
+  return ST.pmu==='ALL'?D.rows:D.rows.filter(r=>r.pmu===ST.pmu);
+}
+function mkMetrics(rows){
+  return D.threats.map((t,i)=>{
+    const cv=rows.map(r=>r.c[i]), fv=rows.map(r=>r.f[i]);
+    const c=avg(cv), f=avg(fv);
+    return{...t, current:c, future:f, delta:f-c};
+  });
+}
+
+/* ══ KPI ══ */
+function renderKPI(m,rows){
+  const c=avg(m.map(x=>x.current)), f=avg(m.map(x=>x.future)), d=f-c;
+  const top=[...m].sort((a,b)=>b.future-a.future)[0];
+  document.getElementById('kC').textContent=f1(c);
+  document.getElementById('kF').textContent=f1(f);
+  const kd=document.getElementById('kD');
+  kd.textContent=fs(d); kd.className=`kpi-val ${dc(d)}`;
+  document.getElementById('kDsub').textContent=d>.049?'แนวโน้มเพิ่มขึ้นโดยรวม':d<-.049?'แนวโน้มลดลงโดยรวม':'ภาพรวมเกือบไม่เปลี่ยนแปลง';
+  document.getElementById('kT').textContent=top.th;
+  document.getElementById('kTsub').textContent=`คะแนน ${f1(top.future)} (${top.id})`;
+  document.getElementById('sectionNote1').textContent=ST.pmu==='ALL'?`ภาพรวมทุก PMU · ค่าเฉลี่ยเลขคณิต`:`${ST.pmu} · คะแนนรายบุคคล`;
+}
+
+/* ══ BAR CHART ══ */
+function wrapTh(s){
+  /* wrap Thai name into max 2 lines at midpoint */
+  const MAX=22;
+  if(s.length<=MAX) return [s];
+  const mid=Math.round(s.length/2);
+  return [s.slice(0,mid), s.slice(mid)];
+}
+function renderBar(m){
+  const sorted=[...m].sort((a,b)=>b.future-a.future);
+  const W=860, rowH=20, gap=8, LH=15, pad={l:280,r:70,t:8,b:26};
+  const H=pad.t+sorted.length*(rowH*2+gap)+pad.b;
+  const xS=v=>(v/10)*(W-pad.l-pad.r);
+  const xTicks=[0,2,4,6,8,10];
+  const FS=12; // main font size (same as other sections)
+
+  let ticks='', tickLabels='';
+  xTicks.forEach(v=>{
+    const x=pad.l+xS(v);
+    ticks+=`<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H-pad.b}" stroke="var(--border2)" stroke-width="1"/>`;
+    tickLabels+=`<text x="${x}" y="${H-pad.b+16}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="'Noto Sans Thai',sans-serif">${v}</text>`;
+  });
+
+  let bars='';
+  sorted.forEach((item,i)=>{
+    const y=pad.t+i*(rowH*2+gap);
+    const wc=xS(item.current), wf=xS(item.future);
+    const pairH=rowH*2+gap;
+    const midY=y+pairH/2; // vertical center of the row pair
+
+    const lines=wrapTh(item.th);
+    const blockH=(lines.length-1)*LH;
+    const startY=midY-blockH/2;
+
+    // Thai name label (1 or 2 lines)
+    lines.forEach((line,j)=>{
+      bars+=`<text x="${pad.l-10}" y="${startY+j*LH}" text-anchor="end" dominant-baseline="central" font-size="${FS}" font-weight="600" fill="var(--ink)" font-family="'Noto Sans Thai',sans-serif">${esc(line)}</text>`;
+    });
+    // ID code (small, below name)
+    bars+=`<text x="${pad.l-10}" y="${startY+lines.length*LH}" text-anchor="end" dominant-baseline="central" font-size="9.5" font-weight="500" fill="var(--soft)" font-family="'Noto Sans Thai',sans-serif">${item.id}</text>`;
+
+    // Current bar
+    bars+=`<rect x="${pad.l}" y="${y+2}" width="${Math.max(wc,1)}" height="${rowH-4}" fill="var(--c)" rx="2" opacity=".82"/>`;
+    // Future bar
+    bars+=`<rect x="${pad.l}" y="${y+rowH+gap/2}" width="${Math.max(wf,1)}" height="${rowH-4}" fill="var(--f)" rx="2" opacity=".82"/>`;
+
+    // Value labels
+    bars+=`<text x="${pad.l+wc+5}" y="${y+rowH-2}" font-size="10.5" font-weight="700" fill="var(--c)" dominant-baseline="central" font-family="'Noto Sans Thai',sans-serif">${f1(item.current)}</text>`;
+    bars+=`<text x="${pad.l+wf+5}" y="${y+rowH+gap/2+rowH/2}" font-size="10.5" font-weight="700" fill="var(--f)" dominant-baseline="central" font-family="'Noto Sans Thai',sans-serif">${f1(item.future)}</text>`;
+
+    // Delta badge
+    const d=item.delta;
+    const dc2=d>.049?'var(--up)':d<-.049?'var(--dn)':'var(--fl)';
+    bars+=`<text x="${W-8}" y="${midY}" text-anchor="end" dominant-baseline="central" font-size="11" font-weight="800" fill="${dc2}" font-family="'Noto Sans Thai',sans-serif">${fs(d)}</text>`;
+  });
+
+  document.getElementById('barWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
+    ${ticks}
+    <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}" stroke="var(--border)" stroke-width="1.5"/>
+    ${bars}${tickLabels}
+  </svg>`;
+}
+
+/* ══ RADAR ══ */
+function renderRadar(m){
+  const N=13, R=200, LR=252, cx=500, cy=330, W=1000, H=660, LH=17;
+  const ang=i=>(-Math.PI/2)+(2*Math.PI/N*i);
+  const pt=(val,i)=>[cx+((val/10)*R)*Math.cos(ang(i)), cy+((val/10)*R)*Math.sin(ang(i))];
+
+  // Short Thai label lines (1-2 lines) per threat
+  const LABELS=[
+    ['สภาพภูมิอากาศ','และมลพิษทางอากาศ'],  // T01
+    ['การระบาดใหญ่'],                        // T02
+    ['การดื้อยา','ต้านจุลชีพ'],               // T03
+    ['ดื่มแอลกอฮอล์','ในระดับสูง'],           // T04
+    ['การบริโภคยาสูบ'],                      // T05
+    ['ปัญหาสุขภาพจิต'],                      // T06
+    ['สูงวัยอย่าง','ไม่มีสุขภาวะ'],            // T07
+    ['ความดันโลหิตสูง'],                     // T08
+    ['โรคเบาหวาน'],                         // T09
+    ['ทุพโภชนาการ','ในเด็ก'],                // T10
+    ['การทุจริต'],                           // T11
+    ['ความเหลื่อมล้ำ'],                       // T12
+    ['การเมืองไม่มั่นคง','และเศรษฐกิจ'],      // T13
+  ];
+
+  // Grid rings
+  let grid='';
+  [2,4,6,8,10].forEach(v=>{
+    const gp=Array.from({length:N},(_,i)=>pt(v,i).join(',')).join(' ');
+    grid+=`<polygon points="${gp}" fill="none" stroke="${v===10?'var(--border)':'var(--border2)'}" stroke-width="${v===10?1.5:1}" stroke-dasharray="${v===6||v===10?'none':'4,3'}"/>`;
+  });
+  // Scale labels on the i=3 axis (pointing roughly right)
+  [2,4,6,8,10].forEach(v=>{
+    const [vx,vy]=pt(v,3);
+    grid+=`<text x="${vx+7}" y="${vy+4}" font-size="11" fill="var(--soft)" font-family="'Noto Sans Thai',sans-serif">${v}</text>`;
+  });
+
+  // Axis lines + labels
+  let axes='', lsvg='';
+  for(let i=0;i<N;i++){
+    const a=ang(i);
+    const cosA=Math.cos(a), sinA=Math.sin(a);
+    const [ex,ey]=pt(10,i);
+    axes+=`<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="var(--border2)" stroke-width="1.2"/>`;
+
+    // Label coord
+    const lx=Math.round(cx+LR*cosA), ly=Math.round(cy+LR*sinA);
+
+    // Text anchor
+    const anchor=cosA>0.22?'start':cosA<-0.22?'end':'middle';
+
+    // Lines of text: name lines + code
+    const nameLines=LABELS[i];
+    const totalLines=nameLines.length+1; // +1 for code
+    const totalH=(totalLines-1)*LH;
+
+    // Compute startY so block attaches naturally to the axis tip
+    let startY;
+    if(sinA>0.22) startY=ly;                 // below center → drop down
+    else if(sinA<-0.22) startY=ly-totalH;    // above center → float up
+    else startY=ly-totalH/2;                  // near horizontal → center
+
+    // Render name lines
+    nameLines.forEach((line,j)=>{
+      lsvg+=`<text x="${lx}" y="${startY+j*LH}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="var(--ink)" font-family="'Noto Sans Thai',sans-serif">${esc(line)}</text>`;
+    });
+    // Render code badge line (smaller, colored)
+    lsvg+=`<text x="${lx}" y="${startY+nameLines.length*LH}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="var(--c)" font-family="'Noto Sans Thai',sans-serif">${D.threats[i].id}</text>`;
+  }
+
+  // Data polygons
+  const cPts=m.map((x,i)=>pt(x.current,i).join(',')).join(' ');
+  const fPts=m.map((x,i)=>pt(x.future,i).join(',')).join(' ');
+
+  // Dots at each data point with tooltip
+  let dots='';
+  m.forEach((item,i)=>{
+    const [fc,gc]=pt(item.current,i);
+    const [ff,gf]=pt(item.future,i);
+    dots+=`<circle cx="${ff}" cy="${gf}" r="5" fill="var(--f)" stroke="white" stroke-width="2"><title>${item.th}\nอนาคต: ${f1(item.future)}</title></circle>`;
+    dots+=`<circle cx="${fc}" cy="${gc}" r="5" fill="var(--c)" stroke="white" stroke-width="2"><title>${item.th}\nปัจจุบัน: ${f1(item.current)}</title></circle>`;
+  });
+
+  document.getElementById('radarWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
+    ${grid}${axes}
+    <polygon points="${cPts}" fill="rgba(194,59,42,.12)" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="${fPts}" fill="rgba(26,111,168,.12)" stroke="var(--f)" stroke-width="2.5" stroke-linejoin="round"/>
+    ${dots}${lsvg}
+  </svg>`;
+}
+
+/* ══ RANKINGS ══ */
+function rankRows(sorted,key,signed){
+  const cls=['rk-1','rk-2','rk-3'];
+  return`<thead><tr><th>#</th><th>ประเด็น</th><th style="text-align:right">คะแนน</th></tr></thead><tbody>`+
+    sorted.slice(0,5).map((item,i)=>`<tr>
+      <td><span class="rk-num ${cls[i]||''}">${i+1}</span></td>
+      <td><div class="rk-name"><div><div class="rk-th">${esc(item.th)}</div><div class="rk-en">${item.id} · ${esc(item.en)}</div></div></div></td>
+      <td class="rk-score ${key==='delta'?dc(item.delta):key==='future'?'cf':'cc'}">${signed?fs(item[key]):f1(item[key])}</td>
+    </tr>`).join('')+'</tbody>';
+}
+function renderRankings(m){
+  document.getElementById('rankFuture').innerHTML=rankRows([...m].sort((a,b)=>b.future-a.future),'future',false);
+  document.getElementById('rankDelta').innerHTML=rankRows([...m].sort((a,b)=>b.delta-a.delta),'delta',true);
+  document.getElementById('rankCurrent').innerHTML=rankRows([...m].sort((a,b)=>b.current-a.current),'current',false);
+}
+
+/* ══ ESCALATING ══ */
+function renderEscalating(m){
+  const rising=[...m].filter(x=>x.delta>.049).sort((a,b)=>b.delta-a.delta);
+  document.getElementById('escCount').textContent=`${rising.length} จาก 13 ประเด็น`;
+  document.getElementById('escList').innerHTML=rising.map(item=>`
+    <div class="esc-row">
+      <div class="esc-name">
+        <span class="esc-th" title="${esc(item.th)}">${esc(item.th)}</span>
+        <span class="esc-en">${item.id} · ${esc(item.en)}</span>
+      </div>
+      <div class="esc-track">
+        <div class="esc-fill-c" style="width:${item.current*10}%"></div>
+        <div class="esc-fill-f" style="width:${item.future*10}%"></div>
+        <span class="esc-label-c">${f1(item.current)}</span>
+      </div>
+      <div class="esc-vals">+${f1(item.delta)}<small>${f1(item.current)} → ${f1(item.future)}</small></div>
+    </div>`).join('');
+}
+
+/* ══ PRIORITY MATRIX ══ */
+function renderMatrix(m){
+  const W=500,H=430,pad={l:48,r:20,t:20,b:48};
+  const iW=W-pad.l-pad.r, iH=H-pad.t-pad.b;
+  const sx=v=>pad.l+(v/10)*iW, sy=v=>H-pad.b-((v/10)*iH);
+  const THR=8.5;
+  const qx=sx(THR), qy=sy(THR);
+
+  // quadrant backgrounds
+  const qBg=[
+    {x:pad.l,y:pad.t,w:qx-pad.l,h:qy-pad.t,fill:'rgba(26,111,168,.06)',label:'เฝ้าระวัง',sub:'ต่ำ→สูง',lx:pad.l+8,ly:pad.t+18},
+    {x:qx,y:pad.t,w:W-pad.r-qx,h:qy-pad.t,fill:'rgba(194,59,42,.08)',label:'วิกฤติ',sub:'สูงทั้งคู่',lx:qx+8,ly:pad.t+18},
+    {x:pad.l,y:qy,w:qx-pad.l,h:H-pad.b-qy,fill:'rgba(200,200,200,.06)',label:'ความเสี่ยงต่ำ',sub:'ต่ำทั้งคู่',lx:pad.l+8,ly:H-pad.b-10},
+    {x:qx,y:qy,w:W-pad.r-qx,h:H-pad.b-qy,fill:'rgba(30,122,72,.07)',label:'กำลังดีขึ้น',sub:'สูง→ต่ำ',lx:qx+8,ly:H-pad.b-10},
+  ];
+
+  let qSvg=qBg.map(q=>`
+    <rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" fill="${q.fill}"/>
+    <text x="${q.lx}" y="${q.ly}" class="q-label" fill="var(--muted)">${q.label}</text>
+    <text x="${q.lx}" y="${q.ly+13}" class="q-sub" fill="var(--soft)">${q.sub}</text>
+  `).join('');
+
+  // grid lines
+  let grid='';
+  [2,4,6,8,10].forEach(v=>{
+    grid+=`<line x1="${sx(v)}" y1="${pad.t}" x2="${sx(v)}" y2="${H-pad.b}" stroke="var(--border2)" stroke-width="1"/>`;
+    grid+=`<line x1="${pad.l}" y1="${sy(v)}" x2="${W-pad.r}" y2="${sy(v)}" stroke="var(--border2)" stroke-width="1"/>`;
+    grid+=`<text x="${sx(v)}" y="${H-pad.b+15}" text-anchor="middle" class="sc-lbl" font-size="9.5">${v}</text>`;
+    grid+=`<text x="${pad.l-6}" y="${sy(v)+4}" text-anchor="end" class="sc-lbl" font-size="9.5">${v}</text>`;
+  });
+
+  // threshold lines
+  grid+=`<line x1="${qx}" y1="${pad.t}" x2="${qx}" y2="${H-pad.b}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+  grid+=`<line x1="${pad.l}" y1="${qy}" x2="${W-pad.r}" y2="${qy}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+
+  // diagonal
+  grid+=`<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(10)}" y2="${sy(10)}" stroke="var(--fl)" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+
+  // axes
+  grid+=`<line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" stroke="var(--border)" stroke-width="1.5"/>`;
+  grid+=`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}" stroke="var(--border)" stroke-width="1.5"/>`;
+  grid+=`<text x="${(pad.l+W-pad.r)/2}" y="${H-4}" text-anchor="middle" class="sc-lbl" font-size="10.5">คะแนนปัจจุบัน</text>`;
+  grid+=`<text transform="translate(12,${(pad.t+H-pad.b)/2}) rotate(-90)" text-anchor="middle" class="sc-lbl" font-size="10.5">คะแนนอนาคต</text>`;
+
+  // points
+  const colFn=item=>{
+    const hiC=item.current>=THR, hiF=item.future>=THR;
+    if(hiC&&hiF) return 'var(--c)';
+    if(!hiC&&hiF) return 'var(--f)';
+    if(hiC&&!hiF) return 'var(--up)';
+    return 'var(--soft)';
+  };
+  let pts=m.map(item=>`
+    <circle cx="${sx(item.current)}" cy="${sy(item.future)}" r="14" fill="${colFn(item)}" class="mat-pt">
+      <title>${item.id}: ${item.th}\nปัจจุบัน: ${f1(item.current)} · อนาคต: ${f1(item.future)}</title>
+    </circle>
+    <text x="${sx(item.current)}" y="${sy(item.future)+1}" class="mat-id">${item.id.replace('T','')}</text>
+  `).join('');
+
+  document.getElementById('matrixWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
+    ${qSvg}${grid}${pts}
+  </svg>`;
+}
+
+/* ══ SCATTER ══ */
+function renderScatter(m){
+  const W=440,H=400,pad={l:44,r:16,t:16,b:46};
+  const iW=W-pad.l-pad.r, iH=H-pad.t-pad.b;
+  const sx=v=>pad.l+(v/10)*iW, sy=v=>H-pad.b-((v/10)*iH);
+
+  let grid='';
+  [0,2,4,6,8,10].forEach(v=>{
+    grid+=`<line x1="${sx(v)}" y1="${pad.t}" x2="${sx(v)}" y2="${H-pad.b}" stroke="var(--border2)" stroke-width="1"/>`;
+    grid+=`<line x1="${pad.l}" y1="${sy(v)}" x2="${W-pad.r}" y2="${sy(v)}" stroke="var(--border2)" stroke-width="1"/>`;
+    if(v>0){
+      grid+=`<text x="${sx(v)}" y="${H-pad.b+15}" text-anchor="middle" class="sc-lbl" font-size="9.5">${v}</text>`;
+      grid+=`<text x="${pad.l-6}" y="${sy(v)+4}" text-anchor="end" class="sc-lbl" font-size="9.5">${v}</text>`;
+    }
+  });
+  grid+=`<line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" stroke="var(--border)" stroke-width="1.5"/>`;
+  grid+=`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}" stroke="var(--border)" stroke-width="1.5"/>`;
+  grid+=`<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(10)}" y2="${sy(10)}" class="sc-diag" fill="none"/>`;
+  grid+=`<text x="${(pad.l+W-pad.r)/2}" y="${H-4}" text-anchor="middle" class="sc-lbl" font-size="10.5">ปัจจุบัน</text>`;
+  grid+=`<text transform="translate(11,${(pad.t+H-pad.b)/2}) rotate(-90)" text-anchor="middle" class="sc-lbl" font-size="10.5">อนาคต</text>`;
+  grid+=`<text x="${W-pad.r-4}" y="${pad.t+14}" text-anchor="end" font-size="9" fill="var(--up)" font-family="'Noto Sans Thai',sans-serif" font-weight="700">↑ เพิ่มขึ้น</text>`;
+  grid+=`<text x="${pad.l+4}" y="${H-pad.b-10}" text-anchor="start" font-size="9" fill="var(--dn)" font-family="'Noto Sans Thai',sans-serif" font-weight="700">↓ ลดลง</text>`;
+
+  const colFn=d=>d>.049?'var(--up)':d<-.049?'var(--dn)':'var(--fl)';
+  let pts=m.map(item=>`
+    <circle cx="${sx(item.current)}" cy="${sy(item.future)}" r="13" fill="${colFn(item.delta)}" class="sc-pt">
+      <title>${item.id}: ${item.th}\nปัจจุบัน: ${f1(item.current)} → อนาคต: ${f1(item.future)}\nΔ: ${fs(item.delta)}</title>
+    </circle>
+    <text x="${sx(item.current)}" y="${sy(item.future)+1}" class="sc-id">${item.id.replace('T','')}</text>
+  `).join('');
+
+  document.getElementById('scatterWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
+    ${grid}${pts}
+  </svg>`;
+}
+
+/* ══ HEATMAP ══ */
+function hmColor(v,tab){
+  if(tab==='d'){
+    if(v>0){const a=Math.min(v/5,.9)*.8+.1;return`rgba(30,122,72,${a})`}
+    if(v<0){const a=Math.min(-v/5,.9)*.8+.1;return`rgba(153,27,46,${a})`}
+    return'rgba(180,170,155,.2)';
+  }
+  const a=(v/10)*.75+.12;
+  return`rgba(26,111,168,${a})`;
+}
+function hmTextColor(v,tab){
+  if(tab==='d') return Math.abs(v)>=2?'#fff':'var(--ink)';
+  return v>=7?'#fff':'var(--ink)';
+}
+
+function renderHeatmap(){
+  const tab=ST.hmTab;
+  const rows=D.rows;
+  const colHds=D.threats.map(t=>`<th class="hm-col-hd"><span class="hm-col-inner">${esc(t.th)}</span></th>`).join('');
+  const bodyRows=rows.map(row=>{
+    const vals=D.threats.map((_,i)=>{
+      const v=tab==='c'?row.c[i]:tab==='f'?row.f[i]:row.f[i]-row.c[i];
+      const bg=hmColor(v,tab);
+      const ink=hmTextColor(v,tab);
+      const disp=tab==='d'?(v>0?'+':'')+v:v;
+      return`<td class="hm-cell" style="background:${bg};color:${ink}" title="${row.pmu} · ${D.threats[D.threats.indexOf(D.threats[_])||0]?.th}: ${disp}">${disp}</td>`;
+    }).join('');
+    return`<tr><th class="row-hd">${row.pmu}</th>${vals}</tr>`;
+  }).join('');
+  document.getElementById('hmNote').textContent=
+    tab==='d'?'เขียว = เพิ่มขึ้น · แดง = ลดลง · ขาว = ไม่เปลี่ยนแปลง':
+    'สีเข้ม = คะแนนสูง · สีจาง = คะแนนต่ำ';
+  document.getElementById('hmWrap').innerHTML=`<table class="hm-table">
+    <thead><tr><th class="row-hd">PMU</th>${colHds}</tr></thead>
+    <tbody>${bodyRows}</tbody>
+  </table>`;
+}
+
+// Fix heatmap td title
+function renderHeatmapFixed(){
+  const tab=ST.hmTab;
+  const rows=D.rows;
+  const colHds=D.threats.map(t=>`<th class="hm-col-hd"><span class="hm-col-inner">${esc(t.th)}</span></th>`).join('');
+  const bodyRows=rows.map(row=>{
+    const cells=D.threats.map((t,i)=>{
+      const v=tab==='c'?row.c[i]:tab==='f'?row.f[i]:row.f[i]-row.c[i];
+      const bg=hmColor(v,tab);
+      const ink=hmTextColor(v,tab);
+      const disp=tab==='d'?(v>0?'+':'')+v:v;
+      return`<td class="hm-cell" style="background:${bg};color:${ink}" title="${row.pmu} · ${t.th}: ${disp}">${disp}</td>`;
+    }).join('');
+    return`<tr><th class="row-hd">${row.pmu}</th>${cells}</tr>`;
+  }).join('');
+  document.getElementById('hmNote').textContent=
+    tab==='d'?'เขียว = เพิ่มขึ้น · แดง = ลดลง · ขาว = ไม่เปลี่ยนแปลง':
+    'สีเข้ม = คะแนนสูง · สีจาง = คะแนนต่ำ';
+  document.getElementById('hmWrap').innerHTML=`<table class="hm-table">
+    <thead><tr><th class="row-hd">PMU</th>${colHds}</tr></thead>
+    <tbody>${bodyRows}</tbody>
+  </table>`;
+}
+
+/* ══ RENDER ALL ══ */
+function renderAll(){
+  const rows=selRows(), m=mkMetrics(rows);
+  renderKPI(m,rows);
+  renderBar(m);
+  renderRadar(m);
+  renderRankings(m);
+  renderEscalating(m);
+  renderMatrix(m);
+  renderScatter(m);
+  renderHeatmapFixed();
+}
+
+/* ══ EVENTS ══ */
+const pmuSel=document.getElementById('pmuSel');
+D.rows.forEach(r=>pmuSel.add(new Option(r.pmu,r.pmu)));
+pmuSel.addEventListener('change',e=>{ST.pmu=e.target.value;renderAll()});
+
+document.querySelector('.tab-bar').addEventListener('click',e=>{
+  const btn=e.target.closest('.tab-btn');
+  if(!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ST.hmTab=btn.dataset.t;
+  renderHeatmapFixed();
+});
+
+renderAll();
+</script>
+</body>
+</html>
